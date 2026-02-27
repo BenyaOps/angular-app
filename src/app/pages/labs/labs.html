@@ -1,0 +1,31 @@
+<div class="container">
+  <p>{{message}} </p>
+  <ul>
+      <li *ngFor="let task of tasks">
+          {{task.title}} - {{task.completed ? 'Completada' : 'Pendiente'}}
+      </li>
+  </ul>
+  <hr />
+  <h2>Tasks Total</h2>
+  <p>{{ tasks.length }} tasks in total</p>
+  <p>My name is {{ name }} and I am {{ age }} years old.</p>
+  <hr/>
+  <img [src]="imgValue" alt="Angular Logo">
+  <input type="text" [value]="person.name">
+  <input type="number" [value]="person.age">
+  <button  [disabled]="disabledValue" (click)="handleClick()">click me</button>
+  <button (dblclick)="handleDoubleClick()">double click me</button>
+
+  <hr/>
+  <p>(change): {{ changeValue }}</p>
+<input type="text" [value]="person.name" (change)="handleChange($event)"> 
+<p>(keydown)</p>
+<input type="text" (keydown)="handleKeydown($event)">
+<p>(keydown enter )</p>
+<input type="text" (keydown.enter)="handleKeydownEnter($event)">
+<hr/>
+<h3>Signals</h3>
+<p>Counter: {{ counter() }}</p>
+<button (click)="increment()">Increment</button>
+<button (click)="decrement()">Decrement</button>
+</div>
